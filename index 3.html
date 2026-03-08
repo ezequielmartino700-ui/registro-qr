@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro QR</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI,Arial;
+background:linear-gradient(135deg,#050b18,#0a1d3a,#0f2d5c);
+color:white;
+}
+
+.container{
+background:#0b1628;
+padding:40px;
+border-radius:20px;
+width:350px;
+box-shadow:0 0 30px rgba(0,0,0,0.7);
+text-align:center;
+animation:fadeIn 1s ease;
+}
+
+h1{
+margin-bottom:25px;
+font-weight:500;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+outline:none;
+background:#071021;
+color:white;
+font-size:15px;
+}
+
+input::placeholder{
+color:#6c8bc4;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.generar{
+background:#1f6feb;
+color:white;
+}
+
+.generar:hover{
+background:#3b82f6;
+}
+
+.descargar{
+background:#0b2a52;
+color:white;
+}
+
+.descargar:hover{
+background:#174ea6;
+}
+
+#qrcode{
+margin-top:25px;
+animation:fadeIn 0.8s ease;
+}
+
+canvas{
+background:white;
+padding:10px;
+border-radius:10px;
+}
+
+.infoQR{
+margin-top:10px;
+font-size:14px;
+color:#9bbcff;
+}
+
+.footer{
+margin-top:25px;
+font-size:10px;
+color:#4a6fa5;
+opacity:0.7;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Registro QR</h1>
+
+<input type="text" id="nombre" placeholder="Nombre completo">
+<input type="number" id="dni" placeholder="DNI">
+
+<button class="generar" onclick="generarQR()">Generar QR</button>
+
+<div id="qrcode"></div>
+
+<div class="infoQR" id="infoQR"></div>
+
+<button class="descargar" onclick="descargarQR()">Descargar QR</button>
+
+<div class="footer">
+Hecho por Ezequiel Martino
+</div>
+
+</div>
+
+<script>
+
+function generarQR(){
+
+let nombre=document.getElementById("nombre").value;
+let dni=document.getElementById("dni").value;
+
+if(nombre==="" || dni===""){
+alert("Completá nombre y DNI");
+return;
+}
+
+document.getElementById("qrcode").innerHTML="";
+document.getElementById("infoQR").innerHTML="";
+
+QRCode.toCanvas(dni,function(err,canvas){
+
+document.getElementById("qrcode").appendChild(canvas);
+
+document.getElementById("infoQR").innerHTML=
+nombre+"<br>DNI: "+dni;
+
+});
+
+}
+
+function descargarQR(){
+
+let canvas=document.querySelector("#qrcode canvas");
+
+if(!canvas){
+alert("Primero generá el QR");
+return;
+}
+
+let dni=document.getElementById("dni").value;
+
+let link=document.createElement("a");
+link.download="QR_"+dni+".png";
+link.href=canvas.toDataURL();
+link.click();
+
+}
+
+</script>
+
+</body>
+</html>
